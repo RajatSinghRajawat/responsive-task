@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether AI | Simple & Basic Workspace Platform</title>
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: #0f172a;
+      background-color: #ffffff;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-grey {
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .title-large {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .title-section {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle-section {
+      font-size: 1.1rem;
+      color: #475569;
+      max-width: 600px;
+      margin: 0 auto 2.5rem auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-square {
+      width: 24px;
+      height: 24px;
+      background-color: #2563eb;
+      border-radius: 4px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .nav-link:hover {
+      color: #2563eb;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .menu-bar {
+      width: 100%;
+      height: 2px;
+      background-color: #0f172a;
+    }
+
+    .hero {
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: #475569;
+      max-width: 650px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .mock-dashboard {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #ffffff;
+      text-align: left;
+      overflow: hidden;
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .mock-header {
+      background-color: #f8fafc;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mock-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+    }
+
+    .mock-body {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      min-height: 350px;
+    }
+
+    .mock-sidebar {
+      background-color: #f8fafc;
+      border-right: 1px solid #cbd5e1;
+      padding: 1.25rem 1rem;
+    }
+
+    .mock-side-item {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #475569;
+      border-radius: 4px;
+      margin-bottom: 0.25rem;
+    }
+
+    .mock-side-item.active {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .mock-content {
+      padding: 1.5rem;
+    }
+
+    .mock-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mock-card {
+      border: 1px solid #cbd5e1;
+      padding: 1rem;
+      border-radius: 6px;
+      background-color: #ffffff;
+    }
+
+    .mock-card-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 0.25rem;
+    }
+
+    .mock-card-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .mock-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .mock-table th, .mock-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    .mock-table th {
+      background-color: #f8fafc;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .feature-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      background-color: #ffffff;
+    }
+
+    .feature-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    .feature-desc {
+      font-size: 0.95rem;
+      color: #475569;
+    }
+
+    .tab-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .tab-header {
+      display: flex;
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #475569;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background-color: #ffffff;
+      color: #2563eb;
+      border-bottom: 2px solid #2563eb;
+    }
+
+    .tab-body {
+      padding: 2rem;
+      min-height: 180px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1.5rem;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: #334155;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .testimonial-role {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: normal;
+    }
+
+    .pricing-switch-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pricing-toggle-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #475569;
+    }
+
+    .pricing-toggle-label.active {
+      color: #0f172a;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #2563eb;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .pricing-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2.5rem 1.5rem;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid #2563eb;
+      position: relative;
+    }
+
+    .pricing-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .plan-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-price-container {
+      margin-bottom: 1.5rem;
+    }
+
+    .plan-price {
+      font-size: 2.25rem;
+      font-weight: 800;
+    }
+
+    .plan-period {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .plan-list {
+      margin-bottom: 2rem;
+    }
+
+    .plan-item {
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .plan-btn {
+      width: 100%;
+    }
+
+    .cta-banner {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-desc {
+      font-size: 1rem;
+      color: #475569;
+      margin-bottom: 1.5rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-form {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .cta-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .cta-input:focus {
+      border-color: #2563eb;
+    }
+
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 3rem 0 2rem 0;
+      background-color: #f8fafc;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #2563eb;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.85rem;
+      color: #64748b;
+      max-width: 200px;
+    }
+
+    .footer-column-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      font-size: 0.85rem;
+    }
+
+    .footer-link-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-link-item a {
+      color: #475569;
+    }
+
+    .footer-link-item a:hover {
+      color: #2563eb;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 1024px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pricing-card.featured {
+        grid-column: span 2;
+        max-width: 400px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 1.5rem;
+        gap: 1rem;
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .nav-actions {
+        display: none;
+      }
+
+      .mock-body {
+        grid-template-columns: 1fr;
+      }
+
+      .mock-sidebar {
+        display: none;
+      }
+
+      .mock-stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-card.featured {
+        grid-column: span 1;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .title-large {
+        font-size: 2rem;
+      }
+      .hero-btns {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .hero-btns .btn {
+        width: 100%;
+      }
+      .cta-form {
+        flex-direction: column;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <div class="logo-square"></div>
+        Aether
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#showcase" class="nav-link">Showcase</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#" class="nav-link" style="font-weight: 600;">Sign In</a>
+        <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Get Started</button>
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">
+        <span class="menu-bar"></span>
+        <span class="menu-bar" style="margin: 6px 0;"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="title-large">The Simple & Productive Workspace</h1>
+      <p class="hero-desc">
+        Connect your documents, manage project boards, and keep your tasks in sync. Simple structures, transparent options, and plain tools built for small teams.
+      </p>
+
+      <div class="hero-btns">
+        <button class="btn btn-primary">Start Free Trial</button>
+        <button class="btn btn-secondary">Request Demo</button>
+      </div>
+
+      <div class="mock-dashboard">
+        <div class="mock-header">
+          <span class="mock-dot"></span>
+          <span class="mock-dot"></span>
+          <span class="mock-dot"></span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-sidebar">
+            <div class="mock-side-item active">Dashboard</div>
+            <div class="mock-side-item">Projects</div>
+            <div class="mock-side-item">Tasks</div>
+            <div class="mock-side-item">Integrations</div>
+          </div>
+          <div class="mock-content">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Workspace Overview</h3>
+
+            <div class="mock-stats-grid">
+              <div class="mock-card">
+                <div class="mock-card-title">Completed Tasks</div>
+                <div class="mock-card-val">128</div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-card-title">Pending Tasks</div>
+                <div class="mock-card-val">14</div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-card-title">Connected Apps</div>
+                <div class="mock-card-val">6</div>
+              </div>
+            </div>
+
+            <table class="mock-table">
+              <thead>
+                <tr>
+                  <th>Task Name</th>
+                  <th>Assignee</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Write landing page copy</td>
+                  <td>Alex Rivera</td>
+                  <td>Completed</td>
+                </tr>
+                <tr>
+                  <td>Set up database schemas</td>
+                  <td>Marcus Chen</td>
+                  <td>In Progress</td>
+                </tr>
+                <tr>
+                  <td>Draft legal privacy agreements</td>
+                  <td>Sarah Jenkins</td>
+                  <td>Pending</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section-grey" id="features">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="title-section">Product Features</h2>
+        <p class="subtitle-section">Clean, straightforward modules built to work together without lagging your workspace.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3 class="feature-title">Task Scheduler</h3>
+          <p class="feature-desc">Assign check-ins, organize priority labels, and complete weekly schedules using simple task lists.</p>
+        </div>
+        <div class="feature-card">
+          <h3 class="feature-title">Two-Way Sync</h3>
+          <p class="feature-desc">Integrate database changes directly into Slack and Notion endpoints automatically.</p>
+        </div>
+        <div class="feature-card">
+          <h3 class="feature-title">Global Search</h3>
+          <p class="feature-desc">Locate documents, files, and chat records from a single central bar search interface.</p>
+        </div>
+        <div class="feature-card">
+          <h3 class="feature-title">Access Controls</h3>
+          <p class="feature-desc">Maintain full governance over who reads or edits workspace directories easily.</p>
+        </div>
+        <div class="feature-card">
+          <h3 class="feature-title">Visual Reports</h3>
+          <p class="feature-desc">Export timeline graphs, task ratios, and workspace statistics in markdown spreadsheets.</p>
+        </div>
+        <div class="feature-card">
+          <h3 class="feature-title">Compliance Guard</h3>
+          <p class="feature-desc">Safeguard database inputs and files behind industry-standard security regulations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="showcase">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="title-section">Productivity Showcase</h2>
+        <p class="subtitle-section">Click through the tabs below to explore different workspace configurations.</p>
+      </div>
+
+      <div class="tab-wrapper">
+        <div class="tab-header">
+          <button class="tab-btn active" onclick="switchTab(event, 'pane-tasks')">Task Pipeline</button>
+          <button class="tab-btn" onclick="switchTab(event, 'pane-sync')">Database Logs</button>
+          <button class="tab-btn" onclick="switchTab(event, 'pane-usage')">Server Health</button>
+        </div>
+        <div class="tab-body">
+          <div class="tab-panel active" id="pane-tasks">
+            <h4 style="font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem;">Automate routine tasks</h4>
+            <p style="color: #475569; font-size: 0.95rem; margin-bottom: 1rem;">Set triggers that create issues and push updates to your engineering channels whenever updates are verified.</p>
+            <div style="background-color: #f8fafc; border: 1px dashed #cbd5e1; padding: 1rem; border-radius: 4px; font-size: 0.85rem; font-family: monospace;">
+              If: Commit pushed &rarr; Then: Sync Jira card status to 'Done' & Notify Slack channel
+            </div>
+          </div>
+          <div class="tab-panel" id="pane-sync">
+            <h4 style="font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem;">Real-time sync logs</h4>
+            <p style="color: #475569; font-size: 0.95rem; margin-bottom: 1rem;">Aether syncs updates in database blocks without lag. Check past actions logs below.</p>
+            <div style="background-color: #f8fafc; border: 1px dashed #cbd5e1; padding: 1rem; border-radius: 4px; font-size: 0.85rem; font-family: monospace; color: #334155;">
+              [09:40:02] Synced Slack payload definitions<br>
+              [09:40:05] Synced Notion workspace task cards
+            </div>
+          </div>
+          <div class="tab-panel" id="pane-usage">
+            <h4 style="font-weight: 700; margin-bottom: 0.5rem; font-size: 1rem;">Basic infrastructure</h4>
+            <p style="color: #475569; font-size: 0.95rem; margin-bottom: 1rem;">Your custom agents run inside basic sandboxed environments. Zero latency overhead.</p>
+            <div style="background-color: #f8fafc; border: 1px dashed #cbd5e1; padding: 1rem; border-radius: 4px; font-size: 0.85rem; font-family: monospace;">
+              Node status: Active (Load: 1.2%) | Connected: 2 channels active
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-grey" id="pricing">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="title-section">Simple Pricing</h2>
+        <p class="subtitle-section">Choose the plan that suits you best. No hidden fees.</p>
+      </div>
+
+      <div class="pricing-switch-container">
+        <span class="pricing-toggle-label active" id="lbl-monthly">Monthly billing</span>
+        <label class="switch">
+          <input type="checkbox" id="price-checkbox" onclick="toggleBillingPrice()">
+          <span class="slider"></span>
+        </label>
+        <span class="pricing-toggle-label" id="lbl-yearly">Yearly billing (Save 20%)</span>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="pricing-card">
+          <div>
+            <div class="plan-name">Free Starter</div>
+            <div class="plan-price-container">
+              <span class="plan-price" data-monthly="$0" data-yearly="$0">$0</span>
+              <span class="plan-period">/ month</span>
+            </div>
+            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1.5rem;">For individuals getting started on personal work tasks.</p>
+            <ul class="plan-list">
+              <li class="plan-item">✓ 3 active boards</li>
+              <li class="plan-item">✓ 100 actions / month</li>
+              <li class="plan-item">✓ Standard search</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary plan-btn">Start Free</button>
+        </div>
+
+        <div class="pricing-card featured">
+          <span class="pricing-tag">Popular</span>
+          <div>
+            <div class="plan-name" style="color: #2563eb;">Developer Pro</div>
+            <div class="plan-price-container">
+              <span class="plan-price" id="pro-val" data-monthly="$19" data-yearly="$15">$19</span>
+              <span class="plan-period">/ month</span>
+            </div>
+            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1.5rem;">For small professional startup teams that need custom integrations.</p>
+            <ul class="plan-list">
+              <li class="plan-item">✓ Unlimited active boards</li>
+              <li class="plan-item">✓ 15,000 actions / month</li>
+              <li class="plan-item">✓ Neural search</li>
+              <li class="plan-item">✓ Premium support</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary plan-btn">Select Pro</button>
+        </div>
+
+        <div class="pricing-card">
+          <div>
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price-container">
+              <span class="plan-price" data-monthly="Custom" data-yearly="Custom">Custom</span>
+              <span class="plan-period"></span>
+            </div>
+            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 1.5rem;">For organizations seeking compliance controls and active API access.</p>
+            <ul class="plan-list">
+              <li class="plan-item">✓ Dedicated instances</li>
+              <li class="plan-item">✓ SOC-2 compliance compliance</li>
+              <li class="plan-item">✓ Unlimited actions</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary plan-btn">Contact Us</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 class="cta-title">Ready to clean up your workflows?</h2>
+        <p class="cta-desc">Get started on our free tier in less than 2 minutes. No credit card required.</p>
+        <form class="cta-form" onsubmit="submitForm(event)">
+          <input type="email" placeholder="Your email address" class="cta-input" required id="signup-email">
+          <button type="submit" class="btn btn-primary">Get Started</button>
+        </form>
+        <p id="signup-success" style="color: #16a34a; font-weight: 600; margin-top: 1rem; display: none;"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-title">Aether</div>
+          <p class="footer-brand-desc">Simple workspaces designed to synchronize your teams and tools efficiently.</p>
+        </div>
+        <div>
+          <div class="footer-column-title">Product</div>
+          <ul class="footer-links">
+            <li class="footer-link-item"><a href="#features">Features</a></li>
+            <li class="footer-link-item"><a href="#pricing">Pricing</a></li>
+            <li class="footer-link-item"><a href="#">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-column-title">Company</div>
+          <ul class="footer-links">
+            <li class="footer-link-item"><a href="#">About Us</a></li>
+            <li class="footer-link-item"><a href="#">Careers</a></li>
+            <li class="footer-link-item"><a href="#">Press Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-column-title">Resources</div>
+          <ul class="footer-links">
+            <li class="footer-link-item"><a href="#">API Docs</a></li>
+            <li class="footer-link-item"><a href="#">Help Center</a></li>
+            <li class="footer-link-item"><a href="#">Status</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-column-title">Legal</div>
+          <ul class="footer-links">
+            <li class="footer-link-item"><a href="#">Privacy Policy</a></li>
+            <li class="footer-link-item"><a href="#">Terms of Use</a></li>
+            <li class="footer-link-item"><a href="#">Compliance</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Aether Workspace Inc. All rights reserved.</div>
+        <div style="display: flex; gap: 1rem;">
+          <a href="#">Sitemap</a>
+          <a href="#">Cookies Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+
+    function switchTab(event, tabId) {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(btn => btn.classList.remove('active'));
+
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabPanes = Array.from(tabPanels); 
+      tabPanes.forEach(pane => pane.classList.remove('active'));
+
+      event.currentTarget.classList.add('active');
+
+      const targetPane = document.getElementById(tabId);
+      if (targetPane) {
+        targetPane.classList.add('active');
+      }
+    }
+
+    function toggleBillingPrice() {
+      const isChecked = document.getElementById('price-checkbox').checked;
+
+      const proVal = document.getElementById('pro-val');
+      const lblMonthly = document.getElementById('lbl-monthly');
+      const lblYearly = document.getElementById('lbl-yearly');
+
+      if (isChecked) {
+
+        proVal.textContent = proVal.getAttribute('data-yearly');
+        lblMonthly.classList.add('muted');
+        lblMonthly.classList.remove('active');
+        lblYearly.classList.add('active');
+      } else {
+
+        proVal.textContent = proVal.getAttribute('data-monthly');
+        lblMonthly.classList.add('active');
+        lblYearly.classList.add('muted');
+        lblYearly.classList.remove('active');
+      }
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      const email = document.getElementById('signup-email');
+      const success = document.getElementById('signup-success');
+
+      if (email.value) {
+        success.textContent = "Thank you! We've sent access instructions to " + email.value + ".";
+        success.style.display = "block";
+        email.value = "";
+        setTimeout(() => {
+          success.style.display = "none";
+        }, 5000);
+      }
+    }
+  </script>
+</body>
+</html>
